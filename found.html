@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cool stuff arcaly found on the wires — links, essays, tools, and objects worth keeping.">
+  <meta name="theme-color" content="#201810">
+  <title>Cool Stuff I Found — The Brass Observatory</title>
+
+  <link rel="preconnect" href="https://site.xavier.edu" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nixie+One&family=Special+Elite&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <defs>
+      <filter id="nixie-glow" x="-100%" y="-100%" width="300%" height="300%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="1.2" result="tight"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="mid"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="wide"/>
+        <feMerge>
+          <feMergeNode in="wide"/>
+          <feMergeNode in="mid"/>
+          <feMergeNode in="tight"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+  </svg>
+
+  <template id="tube-tpl">
+    <svg class="nixie-svg" viewBox="0 0 60 150" aria-hidden="true" focusable="false">
+      <text class="cathode" data-d="0" x="30" y="137">0</text>
+      <text class="cathode" data-d="1" x="30" y="20">1</text>
+      <text class="cathode" data-d="2" x="30" y="33">2</text>
+      <text class="cathode" data-d="3" x="30" y="46">3</text>
+      <text class="cathode" data-d="4" x="30" y="59">4</text>
+      <text class="cathode" data-d="5" x="30" y="72">5</text>
+      <text class="cathode" data-d="6" x="30" y="85">6</text>
+      <text class="cathode" data-d="7" x="30" y="98">7</text>
+      <text class="cathode" data-d="8" x="30" y="111">8</text>
+      <text class="cathode" data-d="9" x="30" y="124">9</text>
+    </svg>
+  </template>
+
+  <div class="site">
+    <header class="site-header">
+      <div class="masthead">
+        <a href="index.html" class="brand" aria-label="The Brass Observatory — home">
+          <span class="brand-mark" aria-hidden="true">⚙</span>
+          <span>
+            <span class="brand-name">The Brass Observatory</span>
+            <span class="brand-tagline">arocaly · Working Portfolio</span>
+          </span>
+        </a>
+
+        <div class="clock" role="group" aria-label="Current local time">
+          <div class="clock-tubes" aria-hidden="true">
+            <div class="nixie-tube" data-tube></div>
+            <div class="nixie-tube" data-tube></div>
+            <span class="clock-colon"><i></i><i></i></span>
+            <div class="nixie-tube" data-tube></div>
+            <div class="nixie-tube" data-tube></div>
+            <span class="clock-colon"><i></i><i></i></span>
+            <div class="nixie-tube" data-tube></div>
+            <div class="nixie-tube" data-tube></div>
+          </div>
+          <p class="clock-caption">
+            <time id="clock-date" datetime="2026-12-03">—</time>
+            <span class="clock-zone">Local Mean Time</span>
+          </p>
+          <p class="sr-only" id="clock-a11y" aria-live="polite" aria-atomic="true"></p>
+        </div>
+      </div>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="found.html" aria-current="page">Found</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" class="page">
+      <section class="paper reveal" aria-labelledby="found-title">
+        <p class="eyebrow">The Cabinet</p>
+        <h1 id="found-title">Cool Stuff I Found</h1>
+        <p class="lede">
+          Interesting things I've come across on the wires. Mostly links,
+          occasionally annotated. No affiliate codes, no sponsorships — just
+          things I liked enough to keep. All links open in a new tab.
+        </p>
+      </section>
+
+      <div class="divider" aria-hidden="true"><span>✦</span></div>
+
+      <section aria-labelledby="cabinet-title">
+        <header class="section-head">
+          <div>
+            <p class="eyebrow">Selected Objects</p>
+            <h2 id="cabinet-title">The Cabinet</h2>
+          </div>
+          <p class="meta">Newest first, roughly</p>
+        </header>
+
+        <ul class="card-grid">
+          <li>
+            <article class="paper card reveal">
+              <div class="card-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 64 64" focusable="false">
+                  <circle cx="32" cy="32" r="20"></circle>
+                  <path d="M12 32a20 20 0 0 1 40 0M12 32a20 20 0 0 0 40 0"></path>
+                  <path d="M32 12v40"></path>
+                </svg>
+              </div>
+              <p class="meta">Interactive · Physics</p>
+              <h3>
+                <a href="https://ciechanow.ski/" target="_blank" rel="noopener noreferrer">Bartosz Ciechanowski's Articles</a>
+              </h3>
+              <p>
+                Interactive explanations of gears, curbs, GPS, and other
+                ordinary physics. Arguably the best writing on the internet
+                about how things actually work.
+              </p>
+            </article>
+          </li>
+          <li>
+            <article class="paper card reveal">
+              <div class="card-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 64 64" focusable="false">
+                  <path d="M16 12h32v40l-16-8-16 8z"></path>
+                  <path d="M24 22h16M24 30h16M24 38h10"></path>
+                </svg>
+              </div>
+              <p class="meta">Notes · Reading</p>
+              <h3>
+                <a href="https://notes.andymatuschak.org/" target="_blank" rel="noopener noreferrer">Andy Matuschak's Working Notes</a>
+              </h3>
+              <p>
+                A public notebook on note-taking, learning, and tools for
+                thought. Dense, unfinished, and better for it. The best kind
+                of writing to think alongside.
+              </p>
+            </article>
+          </li>
+          <li>
+            <article class="paper card reveal">
+              <div class="card-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 64 64" focusable="false">
+                  <path d="M16 22v20M24 14v36M32 18v28M40 10v44M48 20v24"></path>
+                </svg>
+              </div>
+              <p class="meta">Reference · Type</p>
+              <h3>
+                <a href="https://site.xavier.edu/polt/typewriters/" target="_blank" rel="noopener noreferrer">Richard Polt's Typewriter Fonts</a>
+              </h3>
+              <p>
+                The source of this site's typewriter typefaces. A remarkable
+                collection preserved for anyone who wants to write like
+                they're still on paper.
+              </p>
+            </article>
+          </li>
+          <li>
+            <article class="paper card reveal">
+              <div class="card-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 64 64" focusable="false">
+                  <circle cx="32" cy="32" r="20"></circle>
+                  <path d="M32 20v14l8 6"></path>
+                </svg>
+              </div>
+              <p class="meta">Play · Design</p>
+              <h3>
+                <a href="https://neal.fun/" target="_blank" rel="noopener noreferrer">Neal.fun</a>
+              </h3>
+              <p>
+                A one-person arcade of small, strange, beautifully-made web
+                toys. Proof that play is a serious design goal, not a
+                distraction from one.
+              </p>
+            </article>
+          </li>
+          <li>
+            <article class="paper card reveal">
+              <div class="card-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 64 64" focusable="false">
+                  <circle cx="32" cy="32" r="22"></circle>
+                  <path d="M32 12l6 18 18 6-18 6-6 18-6-18-18-6 18-6z"></path>
+                </svg>
+              </div>
+              <p class="meta">Reference · Usability</p>
+              <h3>
+                <a href="https://www.nngroup.com/" target="_blank" rel="noopener noreferrer">Nielsen Norman Group</a>
+              </h3>
+              <p>
+                Decades of evidence-based writing on usability. Boring and
+                useful in exactly the way you want a compass to be. Their
+                articles on form design alone are worth the visit.
+              </p>
+            </article>
+          </li>
+          <li>
+            <article class="paper card reveal">
+              <div class="card-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 64 64" focusable="false">
+                  <rect x="12" y="16" width="40" height="32" rx="2"></rect>
+                  <path d="M12 24h40M20 32h8M20 40h20"></path>
+                </svg>
+              </div>
+              <p class="meta">Reference · Typography</p>
+              <h3>
+                <a href="https://practicaltypography.com/" target="_blank" rel="noopener noreferrer">Butterick's Practical Typography</a>
+              </h3>
+              <p>
+                The book I wish I'd had ten years ago. Free to read online,
+                worth more than most design books I've paid for, and short
+                enough to finish in a Sunday afternoon.
+              </p>
+            </article>
+          </li>
+        </ul>
+      </section>
+
+      <div class="divider" aria-hidden="true"><span>✦</span></div>
+
+      <article class="paper ledger reveal" aria-labelledby="curator-note-title">
+        <p class="eyebrow">Curator's Note</p>
+        <h2 id="curator-note-title">On collecting links well</h2>
+        <p class="dropcap">
+          A good link is a small gift. It says: I read this, thought of you,
+          and trusted you'd find it worth the fifteen minutes. Bad link
+          collections are noise; good ones are letters written to a stranger
+          you haven't met yet.
+        </p>
+        <p>
+          I keep this cabinet small on purpose. Everything here has been read
+          or used, and most entries will still be worth your time in five
+          years. If you find something I'd like, send me a dispatch.
+        </p>
+        <p class="hand signature">— arcaly</p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>© 2026 arcaly · The Brass Observatory · All mainsprings wound by hand.</p>
+        <p class="footer-quote hand">“Tempus fugit, sed machina manet.”</p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

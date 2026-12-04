@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Brass Observatory — the working portfolio of arcaly. Projects, notes, and useful curiosities.">
+  <meta name="theme-color" content="#201810">
+  <title>Portfolio — arcaly</title>
+
+  <link rel="preconnect" href="https://site.xavier.edu" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nixie+One&family=Special+Elite&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <defs>
+      <filter id="nixie-glow" x="-100%" y="-100%" width="300%" height="300%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="1.2" result="tight"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="mid"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="wide"/>
+        <feMerge>
+          <feMergeNode in="wide"/>
+          <feMergeNode in="mid"/>
+          <feMergeNode in="tight"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+  </svg>
+
+  <template id="tube-tpl">
+    <svg class="nixie-svg" viewBox="0 0 60 150" aria-hidden="true" focusable="false">
+      <text class="cathode" data-d="0" x="30" y="137">0</text>
+      <text class="cathode" data-d="1" x="30" y="20">1</text>
+      <text class="cathode" data-d="2" x="30" y="33">2</text>
+      <text class="cathode" data-d="3" x="30" y="46">3</text>
+      <text class="cathode" data-d="4" x="30" y="59">4</text>
+      <text class="cathode" data-d="5" x="30" y="72">5</text>
+      <text class="cathode" data-d="6" x="30" y="85">6</text>
+      <text class="cathode" data-d="7" x="30" y="98">7</text>
+      <text class="cathode" data-d="8" x="30" y="111">8</text>
+      <text class="cathode" data-d="9" x="30" y="124">9</text>
+    </svg>
+  </template>
+
+  <div class="site">
+    <header class="site-header">
+      <div class="masthead">
+        <a href="index.html" class="brand" aria-label="The Brass Observatory — home">
+          <span class="brand-mark" aria-hidden="true">⚙</span>
+          <span>
+            <span class="brand-name">My Portfolio</span>
+            <span class="brand-tagline">arcaly · Working Portfolio</span>
+          </span>
+        </a>
+
+        <div class="clock" role="group" aria-label="Current local time">
+          <div class="clock-tubes" aria-hidden="true">
+            <div class="nixie-tube" data-tube></div>
+            <div class="nixie-tube" data-tube></div>
+            <span class="clock-colon"><i></i><i></i></span>
+            <div class="nixie-tube" data-tube></div>
+            <div class="nixie-tube" data-tube></div>
+            <span class="clock-colon"><i></i><i></i></span>
+            <div class="nixie-tube" data-tube></div>
+            <div class="nixie-tube" data-tube></div>
+          </div>
+          <p class="clock-caption">
+            <time id="clock-date" datetime="2026-12-03">—</time>
+            <span class="clock-zone">Local Mean Time</span>
+          </p>
+          <p class="sr-only" id="clock-a11y" aria-live="polite" aria-atomic="true"></p>
+        </div>
+      </div>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="found.html">Found</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" class="page">
+      <section class="hero paper reveal" aria-labelledby="hero-title">
+        <p class="eyebrow">Working Portfolio · arcaly</p>
+        <h1 id="hero-title">My Portfolio</h1>
+        <p class="lede">
+          This quickly made page is an example of the aesthetic and writing of Arcaly (me) and is just a proof of concept.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="about.html">About me</a>
+          <a class="btn btn--ghost" href="projects.html">See my projects</a>
+        </div>
+        <p class="hand hero-note">“Gambiarra a gente aceita, a gente só não aceita a derrota. -Leon, Coisa de Nerd”</p>
+      </section>
+
+      <div class="divider" aria-hidden="true"><span>✦</span></div>
+
+      <section aria-labelledby="workshop-title">
+        <header class="section-head">
+          <div>
+            <p class="eyebrow">The "Gambiarra"</p>
+            <h2 id="workshop-title">What's Here</h2>
+          </div>
+          <p class="meta">Three Gambiarrinhas</p>
+        </header>
+
+        <ul class="card-grid">
+          <li>
+            <article class="paper card reveal">
+              <div class="card-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 64 64" focusable="false">
+                  <circle cx="32" cy="32" r="14"></circle>
+                  <circle cx="32" cy="32" r="6"></circle>
+                  <path d="M32 8v8M32 48v8M8 32h8M48 32h8M15 15l6 6M43 43l6 6M49 15l-6 6M21 43l-6 6"></path>
+                </svg>
+              </div>
+              <p class="meta">Room I · Me</p>
+              <h3>About</h3>
+              <p>Who I am, how I work, and what I keep on the bench. A short note on method, tools, and the shape of the day.</p>
+              <a class="text-link" href="about.html">Read my notes →</a>
+            </article>
+          </li>
+          <li>
+            <article class="paper card reveal">
+              <div class="card-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 64 64" focusable="false">
+                  <path d="M20 12l28 12v28H20z"></path>
+                  <path d="M20 12v20h20"></path>
+                  <path d="M28 52v-8h12v8"></path>
+                </svg>
+              </div>
+              <p class="meta">Room II · The Gambiarrinhas of the GitHub</p>
+              <h3>Projects</h3>
+              <p>Small projects I made on GitHub mostly on Python</p>
+              <a class="text-link" href="projects.html">Open my Projects→</a>
+            </article>
+          </li>
+          <li>
+            <article class="paper card reveal">
+              <div class="card-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 64 64" focusable="false">
+                  <circle cx="32" cy="32" r="12"></circle>
+                  <circle cx="32" cy="32" r="22"></circle>
+                  <path d="M10 32h12M42 32h12M32 10v12M32 42v12"></path>
+                </svg>
+              </div>
+              <p class="meta">Room III · Cool Stuff I Use, But Have Not Made™</p>
+              <h3>Cool Stuff I Found</h3>
+              <p>Interesting things I've come across on the wires. Mostly links, occasionally annotated. No sponsorships, just good objects.</p>
+              <a class="text-link" href="found.html">Open my list of stuffs →</a>
+            </article>
+          </li>
+        </ul>
+      </section>
+
+      <div class="divider" aria-hidden="true"><span>✦</span></div>
+
+      <article class="paper ledger reveal" aria-labelledby="ledger-title">
+        <p class="eyebrow">Note</p>
+        <h2 id="ledger-title">I normally make either well researched stuff, or makeshift stuff</h2>
+        <p class="dropcap">
+          I do my best to annotate and research well before starting to write,
+          this has not been the case here. Between projects and deadlines, this was
+          ...a rush job... But doesn't mean it was easy or quick (ironically).
+        </p>
+        <p>
+          This site is an attempt to make a functional thing-a-mabob and I hope it came across.
+          I will do a better job next time.
+        </p>
+        <p class="hand signature">— arcaly</p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>© 2026 arcaly · Portfolio · Breaking too many eggs since 2022.</p>
+        <p class="footer-quote hand">“What a mess.”</p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

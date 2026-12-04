@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact arcaly — send a dispatch, ask a question, or find me on GitHub and LinkedIn.">
+  <meta name="theme-color" content="#201810">
+  <title>Contact — My Portfolio</title>
+
+  <link rel="preconnect" href="https://site.xavier.edu" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nixie+One&family=Special+Elite&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <defs>
+      <filter id="nixie-glow" x="-100%" y="-100%" width="300%" height="300%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="1.2" result="tight"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="mid"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="wide"/>
+        <feMerge>
+          <feMergeNode in="wide"/>
+          <feMergeNode in="mid"/>
+          <feMergeNode in="tight"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+  </svg>
+
+  <template id="tube-tpl">
+    <svg class="nixie-svg" viewBox="0 0 60 150" aria-hidden="true" focusable="false">
+      <text class="cathode" data-d="0" x="30" y="137">0</text>
+      <text class="cathode" data-d="1" x="30" y="20">1</text>
+      <text class="cathode" data-d="2" x="30" y="33">2</text>
+      <text class="cathode" data-d="3" x="30" y="46">3</text>
+      <text class="cathode" data-d="4" x="30" y="59">4</text>
+      <text class="cathode" data-d="5" x="30" y="72">5</text>
+      <text class="cathode" data-d="6" x="30" y="85">6</text>
+      <text class="cathode" data-d="7" x="30" y="98">7</text>
+      <text class="cathode" data-d="8" x="30" y="111">8</text>
+      <text class="cathode" data-d="9" x="30" y="124">9</text>
+    </svg>
+  </template>
+
+  <div class="site">
+    <header class="site-header">
+      <div class="masthead">
+        <a href="index.html" class="brand" aria-label="My Portfolio — home">
+          <span class="brand-mark" aria-hidden="true">⚙</span>
+          <span>
+            <span class="brand-name">My Portfolio</span>
+            <span class="brand-tagline">arcaly · Working Portfolio</span>
+          </span>
+        </a>
+
+        <div class="clock" role="group" aria-label="Current local time">
+          <div class="clock-tubes" aria-hidden="true">
+            <div class="nixie-tube" data-tube></div>
+            <div class="nixie-tube" data-tube></div>
+            <span class="clock-colon"><i></i><i></i></span>
+            <div class="nixie-tube" data-tube></div>
+            <div class="nixie-tube" data-tube></div>
+            <span class="clock-colon"><i></i><i></i></span>
+            <div class="nixie-tube" data-tube></div>
+            <div class="nixie-tube" data-tube></div>
+          </div>
+          <p class="clock-caption">
+            <time id="clock-date" datetime="2026-12-03">—</time>
+            <span class="clock-zone">Local Mean Time</span>
+          </p>
+          <p class="sr-only" id="clock-a11y" aria-live="polite" aria-atomic="true"></p>
+        </div>
+      </div>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="found.html">Found</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" class="page">
+      <section class="paper reveal" aria-labelledby="contact-title">
+        <p class="eyebrow">Dispatch Office</p>
+        <h1 id="contact-title">Contact</h1>
+        <p class="lede">
+          Got a question or request? Send me a message.
+        </p>
+      </section>
+
+      <div class="divider" aria-hidden="true"><span>✦</span></div>
+
+      <div class="contact-grid">
+        <form id="contact-form" class="paper contact-form reveal" action="#" method="post">
+          <h2>Send a Dispatch</h2>
+          <p class="meta">This form is a demonstration. For real messages, use email or LinkedIn. Seriously.</p>
+
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="Who's writing?" required>
+          </div>
+
+          <div class="field">
+            <label for="email">Return address</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          </div>
+
+          <div class="field">
+            <label for="subject">Subject</label>
+            <input id="subject" name="subject" type="text" autocomplete="off" placeholder="What's this about?" required>
+          </div>
+
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="The body of your dispatch." required></textarea>
+          </div>
+
+          <button class="btn" type="submit">Seal &amp; dispatch</button>
+
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside class="paper reveal" aria-labelledby="reach-title">
+          <h2 id="reach-title">Elsewhere on the Wires</h2>
+
+          <address>
+            <a href="https://github.com/arcaly" target="_blank" rel="noopener noreferrer">github.com/arcaly</a><br>
+            <a href="https://www.linkedin.com/in/arcaly03/" target="_blank" rel="noopener noreferrer">linkedin.com/in/arcaly03</a>
+          </address>
+
+          <p class="meta" style="margin-top: 1.25rem;">
+            Direct messages preferred · Open to freelance · Tea is negotiable
+          </p>
+
+          <p class="hand">“The pneumatic tube is faster, but the letter is warmer.”</p>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>© 2026 arcaly · My Portfolio · All mainsprings wound by hand.</p>
+        <p class="footer-quote hand">“Tempus fugit, sed machina manet.”</p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

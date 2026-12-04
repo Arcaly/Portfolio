@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="About arcaly — a developer who likes typewriters, brass mechanisms, and code that holds up under lamplight.">
+  <meta name="theme-color" content="#201810">
+  <title>About — My Portfolio</title>
+
+  <link rel="preconnect" href="https://site.xavier.edu" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nixie+One&family=Special+Elite&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <defs>
+      <filter id="nixie-glow" x="-100%" y="-100%" width="300%" height="300%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="1.2" result="tight"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="mid"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="wide"/>
+        <feMerge>
+          <feMergeNode in="wide"/>
+          <feMergeNode in="mid"/>
+          <feMergeNode in="tight"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+  </svg>
+
+  <template id="tube-tpl">
+    <svg class="nixie-svg" viewBox="0 0 60 150" aria-hidden="true" focusable="false">
+      <text class="cathode" data-d="0" x="30" y="137">0</text>
+      <text class="cathode" data-d="1" x="30" y="20">1</text>
+      <text class="cathode" data-d="2" x="30" y="33">2</text>
+      <text class="cathode" data-d="3" x="30" y="46">3</text>
+      <text class="cathode" data-d="4" x="30" y="59">4</text>
+      <text class="cathode" data-d="5" x="30" y="72">5</text>
+      <text class="cathode" data-d="6" x="30" y="85">6</text>
+      <text class="cathode" data-d="7" x="30" y="98">7</text>
+      <text class="cathode" data-d="8" x="30" y="111">8</text>
+      <text class="cathode" data-d="9" x="30" y="124">9</text>
+    </svg>
+  </template>
+
+  <div class="site">
+    <header class="site-header">
+      <div class="masthead">
+        <a href="index.html" class="brand" aria-label="My Portfolio — home">
+          <span class="brand-mark" aria-hidden="true">⚙</span>
+          <span>
+            <span class="brand-name">My Portfolio</span>
+            <span class="brand-tagline">arcaly · Working Portfolio</span>
+          </span>
+        </a>
+
+        <div class="clock" role="group" aria-label="Current local time">
+          <div class="clock-tubes" aria-hidden="true">
+            <div class="nixie-tube" data-tube></div>
+            <div class="nixie-tube" data-tube></div>
+            <span class="clock-colon"><i></i><i></i></span>
+            <div class="nixie-tube" data-tube></div>
+            <div class="nixie-tube" data-tube></div>
+            <span class="clock-colon"><i></i><i></i></span>
+            <div class="nixie-tube" data-tube></div>
+            <div class="nixie-tube" data-tube></div>
+          </div>
+          <p class="clock-caption">
+            <time id="clock-date" datetime="2026-12-03">—</time>
+            <span class="clock-zone">Local Mean Time</span>
+          </p>
+          <p class="sr-only" id="clock-a11y" aria-live="polite" aria-atomic="true"></p>
+        </div>
+      </div>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html" aria-current="page">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="found.html">Found</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" class="page">
+      <section class="paper reveal" aria-labelledby="about-title">
+        <p class="eyebrow">Me</p>
+        <h1 id="about-title">About</h1>
+        <p class="lede">
+          I'm arcaly and I like stuff. Like, any stuff pretty much. I
+          love tech but also handmade stuff, and hope to make more of my
+          own stuff and learn about stuff other people made. This is why
+          I am a big defender of FOSS (Free and Open Source Software) and
+          general openness in development, we are better when we let others
+          help us be better.
+        </p>
+      </section>
+
+      <div class="divider" aria-hidden="true"><span>✦</span></div>
+
+      <div class="split reveal">
+        <article class="paper" aria-labelledby="method-title">
+          <h2 id="method-title">How I Work</h2>
+          <p>
+            I love to research first, do the best to make the site as
+            theoretically sound as possible before starting. This is
+            generally the best approach and helps a strong foundation.
+            I can rush, sure, but don't count on me to keep the rushed
+            job as is forever (like this site).
+          </p>
+          <p>
+            I'm also a lover of the manual tools, love to tinker with
+            small parts and fix things when they break. I hope to tinker
+            lots more stuff and to mess with more and more electronic devices
+            so that one day I can design my own. My day job as IT analyst
+            has helped me learn lots about PC parts and general repairs.
+            Besides, I do like to mess with my own stuff.
+          </p>
+
+          <figure>
+            <blockquote>
+              <p>“If it ticks, it can be understood. If it hums, it is probably the kettle.”</p>
+              <footer><cite>— E. Thistlewood, Bench No. 3 (attributed)</cite></footer>
+            </blockquote>
+          </figure>
+        </article>
+
+        <figure class="paper">
+          <svg class="schematic" viewBox="0 0 520 360" role="img" aria-labelledby="schematic-title schematic-desc" focusable="false">
+            <title id="schematic-title">A diagram of the working method</title>
+            <desc id="schematic-desc">Concentric rings of observation, reduction, and finish, with a central arbor of craft.</desc>
+            <g fill="none" stroke="currentColor" stroke-width="1.4">
+              <circle cx="230" cy="180" r="120"></circle>
+              <circle cx="230" cy="180" r="86" stroke-dasharray="4 8"></circle>
+              <circle cx="230" cy="180" r="40"></circle>
+              <path d="M110 180h240M230 60v240"></path>
+              <path d="M230 52v18M230 290v18M102 180h18M340 180h18M139 89l13 13M308 258l13 13M321 89l-13 13M152 258l-13 13"></path>
+              <path d="M230 180L326 112"></path>
+              <path d="M326 112l8-14M326 112l16 2"></path>
+              <path d="M230 180L142 118"></path>
+              <path d="M142 118l-12 4M142 118l-2 14"></path>
+              <path d="M352 180h58M352 180v-18M410 180v-18"></path>
+              <path d="M78 180h40M78 180v18M118 180v18"></path>
+            </g>
+            <g fill="currentColor" stroke="none">
+              <text x="358" y="104">A · OBSERVE</text>
+              <text x="64" y="112">B · REDUCE</text>
+              <text x="356" y="216">C · FINISH</text>
+              <text x="90" y="276">D · DOCUMENT</text>
+            </g>
+          </svg>
+          <figcaption>
+            Fig. 1 — The working method, in four rings.
+            <span class="hand">Not to scale, unfortunately.</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="divider" aria-hidden="true"><span>✦</span></div>
+
+      <section class="paper reveal" aria-labelledby="specs-title">
+        <h2 id="specs-title">Specifications</h2>
+        <dl class="specs">
+          <dt>Handle</dt>
+          <dd>arcaly — everywhere that matters</dd>
+          <dt>Stack</dt>
+          <dd>JavaScript, Python, Bash. Whatever the problem deserves, and nothing it doesn't.</dd>
+          <dt>Tools</dt>
+          <dd>Neovim, VSCodium, a mechanical keyboard that annoys the neighbours.</dd>
+          <dt>Currently reading</dt>
+          <dd>Manga, manhua and Manhwa (yes they are different shut up). Recommendations welcome.</dd>
+          <dt>Availability</dt>
+          <dd>Open to freelance work and interesting conversations. Reach out on LinkedIn.</dd>
+          <dt>Elsewhere</dt>
+          <dd>
+            <a href="https://github.com/arcaly" target="_blank" rel="noopener noreferrer">github.com/arcaly</a> ·
+            <a href="https://www.linkedin.com/in/arcaly03/" target="_blank" rel="noopener noreferrer">linkedin.com/in/arcaly03</a>
+          </dd>
+        </dl>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>© 2026 arcaly · My Portfolio · All mainsprings wound by hand.</p>
+        <p class="footer-quote hand">“Tempus fugit, sed machina manet.”</p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
