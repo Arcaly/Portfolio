@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Selected projects by arcaly — small tools, larger experiments, and the notes behind them.">
+  <meta name="theme-color" content="#201810">
+  <title>Projects — My Portfolio</title>
+
+  <link rel="preconnect" href="https://site.xavier.edu" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nixie+One&family=Special+Elite&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <defs>
+      <filter id="nixie-glow" x="-100%" y="-100%" width="300%" height="300%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="1.2" result="tight"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="mid"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="wide"/>
+        <feMerge>
+          <feMergeNode in="wide"/>
+          <feMergeNode in="mid"/>
+          <feMergeNode in="tight"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+  </svg>
+
+  <template id="tube-tpl">
+    <svg class="nixie-svg" viewBox="0 0 60 150" aria-hidden="true" focusable="false">
+      <text class="cathode" data-d="0" x="30" y="137">0</text>
+      <text class="cathode" data-d="1" x="30" y="20">1</text>
+      <text class="cathode" data-d="2" x="30" y="33">2</text>
+      <text class="cathode" data-d="3" x="30" y="46">3</text>
+      <text class="cathode" data-d="4" x="30" y="59">4</text>
+      <text class="cathode" data-d="5" x="30" y="72">5</text>
+      <text class="cathode" data-d="6" x="30" y="85">6</text>
+      <text class="cathode" data-d="7" x="30" y="98">7</text>
+      <text class="cathode" data-d="8" x="30" y="111">8</text>
+      <text class="cathode" data-d="9" x="30" y="124">9</text>
+    </svg>
+  </template>
+
+  <div class="site">
+    <header class="site-header">
+      <div class="masthead">
+        <a href="index.html" class="brand" aria-label="My Portfolio — home">
+          <span class="brand-mark" aria-hidden="true">⚙</span>
+          <span>
+            <span class="brand-name">My Portfolio</span>
+            <span class="brand-tagline">arcaly · Working Portfolio</span>
+          </span>
+        </a>
+
+        <div class="clock" role="group" aria-label="Current local time">
+          <div class="clock-tubes" aria-hidden="true">
+            <div class="nixie-tube" data-tube></div>
+            <div class="nixie-tube" data-tube></div>
+            <span class="clock-colon"><i></i><i></i></span>
+            <div class="nixie-tube" data-tube></div>
+            <div class="nixie-tube" data-tube></div>
+            <span class="clock-colon"><i></i><i></i></span>
+            <div class="nixie-tube" data-tube></div>
+            <div class="nixie-tube" data-tube></div>
+          </div>
+          <p class="clock-caption">
+            <time id="clock-date" datetime="2026-12-03">—</time>
+            <span class="clock-zone">Local Mean Time</span>
+          </p>
+          <p class="sr-only" id="clock-a11y" aria-live="polite" aria-atomic="true"></p>
+        </div>
+      </div>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html" aria-current="page">Projects</a></li>
+          <li><a href="found.html">Found</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" class="page">
+      <section class="paper reveal" aria-labelledby="projects-title">
+        <p class="eyebrow">The Catalogue</p>
+        <h1 id="projects-title">Projects</h1>
+        <p class="lede">
+          Selected work from the workshop. Each entry is a small argument about
+          how things should be built — click to read the notes. Newest first,
+          roughly.
+        </p>
+      </section>
+
+      <div class="divider" aria-hidden="true"><span>✦</span></div>
+
+      <section aria-labelledby="entries-title">
+        <h2 id="entries-title" class="sr-only">Project entries</h2>
+
+        <article class="dispatch paper reveal">
+          <details open>
+            <summary>
+              <span class="dispatch-number">No. 01</span>
+              <span class="dispatch-title">The Portfolio</span>
+              <time class="dispatch-date" datetime="2026-11-03">Nov 2026</time>
+            </summary>
+            <div class="dispatch-body">
+              <p>
+                This website. Not my proudest work, because I was rushing,
+                however it did follow Steampunk aesthetic choices and I had
+                to use a lot of images and stuff to make it work, Hopefully it
+                doesn't suck as much as I think it does. Will be fully rewritten
+                at some point.
+              </p>
+              <p>
+                <strong>Stack:</strong> HTML, CSS, JS, ...Deepseek...(sorry)
+                <strong>Source:</strong>
+                <a href="https://arcaly.github.io/Portfolio/" target="_blank" rel="noopener noreferrer">This site</a>
+              </p>
+            </div>
+          </details>
+        </article>
+
+        <article class="dispatch paper reveal">
+          <details>
+            <summary>
+              <span class="dispatch-number">No. 02</span>
+              <span class="dispatch-title">CryptoCarol</span>
+              <time class="dispatch-date" datetime="2026-10-30">Oct 2026</time>
+            </summary>
+            <div class="dispatch-body">
+              <p>
+                A CRUD made for a project in the Fundamentals of Programming
+                class at CESAR SCHOOL. I did most of the security part, including
+                password hashing, criptography, and also the security report in
+                the README file. It was a whole lot of work, but worth it. We are
+                thinking of implementing the whole system as an actual working
+                local password manager. I will dissect this further eventually...
+              </p>
+              <p>
+                <strong>Stack:</strong> Python, Argon2, AESGCM.
+                <strong>Source:</strong>
+                <a href="https://github.com/samuellcbraga/CofreSeguro-FP" target="_blank" rel="noopener noreferrer">CofreSeguro-FP</a>
+              </p>
+            </div>
+          </details>
+        </article>
+
+        <article class="dispatch paper reveal">
+          <details>
+            <summary>
+              <span class="dispatch-number">No. 03</span>
+              <span class="dispatch-title">Company Website</span>
+              <time class="dispatch-date" datetime="2025-03-31">Mar 2025</time>
+            </summary>
+            <div class="dispatch-body">
+              <p>
+                While my company didn't have a programmer they wanted a website done.
+                I worked mostly in IT support, but we did get handed a website. It was
+                bad. We tried to redo it, but alas not worth it. Then, came a new hire
+                without a degree and made a whole website with AI. Though I took a backseat
+                role, I did help develop the website and it is still up. We are maintaining
+                it with a much larger team and it is functional.
+              </p>
+              <p>
+                <strong>Stack:</strong> Backseat blabbering, Testing, General good practice of clean code (sometimes).
+                <strong>Source:</strong>
+                <a href="https://logmultimodal.com.br" target="_blank" rel="noopener noreferrer">Logmultimodal</a>
+              </p>
+            </div>
+          </details>
+        </article>
+
+        <article class="dispatch paper reveal">
+          <details>
+            <summary>
+              <span class="dispatch-number">No. 04</span>
+              <span class="dispatch-title">The Legend of Marcelo: CInvasion</span>
+              <time class="dispatch-date" datetime="2022-10-05">Oct 2022</time>
+            </summary>
+            <div class="dispatch-body">
+              <p>
+                A small game in Python to test our Object Oriented Programming. It
+                was a first semester final project on the Federal University of
+                Pernambuco. It was the first actual project I made (so be kind) and
+                the first time I worked in a large group to create something.
+                I remember the last weekend before the deadline I crunched to finish and
+                we passed with a 10/10. Good times.
+
+                I did the enemies implementation, started and maintained the README,
+                had to refactor everyone's code since the integrations I needed
+                were NOT added, and also did part of the presentation, our group was
+                great all in all, just a little hard to do the project for everyone while
+                I was mostly free, hence I did a lot.
+              </p>
+              <p>
+                <strong>Stack:</strong> Python (pygame).
+                <strong>Source:</strong>
+                <a href="https://github.com/ricardobizerra/projeto-ip/" target="_blank" rel="noopener noreferrer">Projeto-IP</a>
+              </p>
+            </div>
+          </details>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>© 2026 arcaly · My Portfolio · Breaking too many eggs since 2022.</p>
+        <p class="footer-quote hand">“What a mess.”</p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
